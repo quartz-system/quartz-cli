@@ -7,7 +7,18 @@
       && sc->inport->_object._port->kind&port_file;
  }
  
-@@ -2551,4 +2551,12 @@
+@@ -2538,3 +2538,10 @@
+        putstr(sc,"\n");
+        putstr(sc,prompt);
++       fflush(stdout);
++#ifdef QUARTZ_COMMAND_PROMPT
++       extern int quartz_read_interactive_command(scheme *, FILE *);
++       if (quartz_read_interactive_command(sc, stdin))
++           s_goto(sc,OP_T0LVL);
++#endif
++
+      }
+@@ -2551,4 +2558,12 @@
       case OP_T1LVL: /* top level */
 +          /* A stream can reach EOF between forms. The EOF object is a
 +             reader sentinel and must never enter the evaluator. */

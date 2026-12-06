@@ -19,7 +19,7 @@ build/scheme.c: $(TINYSCHEME)/scheme.c tinyscheme-stream.patch
 	mv "$@.tmp" "$@"
 
 build/quartz: shell.c build/scheme.c $(TINYSCHEME)/scheme.h $(TINYSCHEME)/scheme-private.h $(TINYSCHEME)/opdefines.h
-	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c17 -D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L -DSTANDALONE=0 -DUSE_DL=0 \
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c17 -D_DEFAULT_SOURCE -D_POSIX_C_SOURCE=200809L -DSTANDALONE=0 -DUSE_DL=0 -DQUARTZ_COMMAND_PROMPT \
 		-I"$(TINYSCHEME)" $(LDFLAGS) -o "$@" shell.c build/scheme.c -lm $(LDLIBS)
 
 install: all
