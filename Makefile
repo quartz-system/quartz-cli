@@ -9,7 +9,7 @@ all: build/quartz
 
 fetch:
 	mkdir -p build
-	test -d "$(TINYSCHEME)/.git" || git clone https://github.com/quartz-os-org/tinyscheme.git "$(TINYSCHEME)"
+	test -d "$(TINYSCHEME)/.git" || git clone https://github.com/quartz-os-upstream/tinyscheme.git "$(TINYSCHEME)"
 	git -C "$(TINYSCHEME)" fetch origin $(TINYSCHEME_REV)
 	git -C "$(TINYSCHEME)" checkout --detach $(TINYSCHEME_REV)
 

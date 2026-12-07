@@ -1,7 +1,7 @@
 # quartz CLI
 
 This repository owns the quartz system command and interactive Scheme
-shell. [TinyScheme](https://github.com/quartz-os-org/tinyscheme) is the
+shell. [TinyScheme](https://github.com/quartz-os-upstream/tinyscheme) is the
 selected interpreter for the native shell.
 Both clients use the same interfaces and authorization path for system
 configuration and deployment. The reference build runs its existing
@@ -28,7 +28,7 @@ remote as the desktop. The preview keeps Bash as its login shell while
 the quartz shell is available as a command.
 
 The native shell can launch an interactive Bash session or run scripts
-through the [Bash subsystem](https://github.com/quartz-os-org/bash-subsystem).
+through the [Bash subsystem](https://github.com/quartz-system/bash-subsystem).
 Use `(bash)` for an interactive session or `(bash "./script.sh" "argument")`
 to run a script and receive its exit status.
 
